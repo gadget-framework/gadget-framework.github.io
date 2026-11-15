@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">gadget3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0-0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1-0</span>
       </span>
     </div>
 
@@ -104,7 +104,7 @@
 model</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gadget-framework/gadget3/blob/v1.0-0/vignettes/introduction-single-stock.Rmd" class="external-link"><code>vignettes/introduction-single-stock.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gadget-framework/gadget3/blob/v1.1-0/vignettes/introduction-single-stock.Rmd" class="external-link"><code>vignettes/introduction-single-stock.Rmd</code></a></small>
       <div class="hidden name"><code>introduction-single-stock.Rmd</code></div>
 
     </div>
@@ -250,6 +250,8 @@ will count years &amp; steps:</p>
         param &lt;- structure(param$value, names = param$switch)
     }
     else {
+        logarithmic &lt;- intersect(character(0), names(param))
+        param[logarithmic] &lt;- lapply(param[logarithmic], log)
         param_lower &lt;- lapply(param, function(x) NA)
         param_upper &lt;- lapply(param, function(x) NA)
     }
@@ -300,11 +302,11 @@ will count years &amp; steps:</p>
         }
     }
 }
-&lt;bytecode: 0x5c7607a398f8&gt;
-&lt;environment: 0x5c7608a33be8&gt;</code></pre>
+&lt;bytecode: 0x5ad4153f05b8&gt;
+&lt;environment: 0x5ad415f55d78&gt;</code></pre>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_tmb.html">g3_to_tmb</a></span><span class="op">(</span><span class="va">actions_time</span><span class="op">)</span></span></code></pre></div>
-<pre><code>// Model generated with gadget3 1.0-0
+<pre><code>// Model generated with gadget3 1.1-0
 #include &lt;TMB.hpp&gt;
 #include &lt;numeric&gt;
 

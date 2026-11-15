@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">gadget3</a>
-        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">1.0-0-999</span>
+        <span class="version label label-danger" data-toggle="tooltip" data-placement="bottom" title="In-development version">1.1-0-999</span>
       </span>
     </div>
 
@@ -81,25 +81,29 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="1.0-0-999" id="gadget3-10-0-999">gadget3 1.0-0-999:<a class="anchor" aria-label="anchor" href="#gadget3-10-0-999"></a></h2>
+<h2 class="page-header" data-toc-text="1.1-0-999" id="gadget3-11-0-999">gadget3 1.1-0-999:<a class="anchor" aria-label="anchor" href="#gadget3-11-0-999"></a></h2>
 </div>
     <div class="section level2">
-<h2 class="page-header" data-toc-text="1.0-0" id="gadget3-10-0">gadget3 1.0-0:<a class="anchor" aria-label="anchor" href="#gadget3-10-0"></a></h2>
+<h2 class="page-header" data-toc-text="1.1-0" id="gadget3-11-0">gadget3 1.1-0:<a class="anchor" aria-label="anchor" href="#gadget3-11-0"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
+<ul><li>g3_to_r(): Convert logarithmic (type = “LOG”) parameters to log space when given a list of parameters, as with a data.frame <a href="https://github.com/gadget-framework/gadget3/issues/272" class="external-link">#272</a></li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>
+<ul><li>g3_param_project_bootstrap(): Project by (block) bootstrap resampling of existing values <a href="https://github.com/gadget-framework/gadget3/issues/272" class="external-link">#272</a></li>
+<li>g3_param_project_*(): from_year_f / to_year_f to use the mean of existing values <a href="https://github.com/gadget-framework/gadget3/issues/273" class="external-link">#273</a></li>
+</ul></div>
+<div class="section level3">
+<h3 id="breaking-changes-1-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-0"></a></h3>
+<ul><li>g3l_tagging_ckmr() renamed to g3l_ckmr_po() <a href="https://github.com/gadget-framework/gadget3/issues/271" class="external-link">#271</a></li>
+<li>g3_param_project_ar1() / g3_param_project_logar1(): lastx_f removed, use from_year_f / to_year_f instead. lastx_f’s nll used a different level in R &amp; TMB, and included projected values <a href="https://github.com/gadget-framework/gadget3/issues/273" class="external-link">#273</a></li>
+<li>g3_param_project_ar1(): Negative levels are no longer clamped to 0 when calculating nll <a href="https://github.com/gadget-framework/gadget3/issues/273" class="external-link">#273</a></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.0-0" id="gadget3-10-0">gadget3 1.0-0:<small>2026-11-11</small><a class="anchor" aria-label="anchor" href="#gadget3-10-0"></a></h2>
 <p>The 1.0 release coincides with the publishing of the introductory gadget3 paper “gadget3: An evolution of the gadget modelling framework”: <a href="https://doi.org/10.1016/j.fishres.2026.107903" class="external-link uri">https://doi.org/10.1016/j.fishres.2026.107903</a>.</p>
-<div class="section level3">
-<h3 id="bug-fixes-1-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-0"></a></h3>
-<ul><li>g3_to_r(): Convert logarithmic (type = “LOG”) parameters to log space when given a list of parameters, as with a data.frame</li>
-</ul></div>
-<div class="section level3">
-<h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
-<ul><li>g3_param_project_bootstrap(): Project by (block) bootstrap resampling of existing values</li>
-<li>g3_param_project_dlnorm() / g3_param_project_dnorm() / g3_param_project_ar1() / g3_param_project_logar1(): from_year_f / to_year_f to use the mean of existing values instead of lmean_f / mean_f / level_f / loglevel_f</li>
-</ul></div>
-<div class="section level3">
-<h3 id="breaking-changes-1-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-0-0"></a></h3>
-<ul><li>g3_param_project_ar1() / g3_param_project_logar1(): lastx_f removed, use from_year_f / to_year_f instead. lastx_f’s nll used a different level in R &amp; TMB, and included projected values. For g3_param_project_logar1(), the level is now the log of the arithmetic mean, not the mean of logs, as with g3_param_project_dlnorm()</li>
-<li>g3_param_project_ar1(): Negative levels are no longer clamped to 0 when calculating nll</li>
-</ul></div>
 </div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.15-0" id="gadget3-015-0">gadget3 0.15-0:<a class="anchor" aria-label="anchor" href="#gadget3-015-0"></a></h2>

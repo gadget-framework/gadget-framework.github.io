@@ -82,6 +82,26 @@
 
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1-0-999" id="gadget3-11-0-999">gadget3 1.1-0-999:<a class="anchor" aria-label="anchor" href="#gadget3-11-0-999"></a></h2>
+<div class="section level3">
+<h3 id="new-features-1-1-0-999">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0-999"></a></h3>
+<ul><li>g3l_distribution_surveyindices_*(): Report __regression, the nll, intercept &amp; slope for each combination of the model array’s dimensions (e.g. age), as __params only has the final one <a href="https://github.com/gadget-framework/gadget3/issues/55" class="external-link">#55</a></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-0-999">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0-999"></a></h3>
+<ul><li>g3l_distribution_surveyindices_*(): Survey indices were ignored when retro_years &gt; 0, now fitted to the time points the model reaches <a href="https://github.com/gadget-framework/gadget3/issues/55" class="external-link">#55</a></li>
+<li>g3l_distribution_surveyindices_*(): With report = FALSE, survey indices were only fitted to the final time point</li>
+<li>g3l_catchdistribution() / g3l_abundancedistribution() / g3l_sparsesample(): With retro_years &amp; project_years, time points the model reached by projecting (e.g. into the years removed by retro_years) were compared to the observations. They are still reported, but no longer part of the nll</li>
+</ul></div>
+<div class="section level3">
+<h3 id="breaking-changes-1-1-0-999">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-0-999"></a></h3>
+<ul><li>g3l_distribution_surveyindices_*(): nll is added once the model has finished (or at the start of any projection), rather than at the final data point. Model arrays are NaN for time points the model doesn’t reach</li>
+<li>g3l_catchdistribution() / g3l_abundancedistribution(): Reported model arrays are NaN for time points the model doesn’t reach (e.g. removed by retro_years), rather than 0</li>
+<li>g3l_understocking(): Projected years (e.g. the years removed by retro_years) no longer contribute to the nll</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecated-outputs-1-1-0-999">Deprecated outputs<a class="anchor" aria-label="anchor" href="#deprecated-outputs-1-1-0-999"></a></h3>
+<p>These outputs are still reported, but will be removed in a future version. * g3l_distribution_surveyindices_*(): __params is redundant, use __regression instead. __regression has the intercept &amp; slope for each combination of the model array’s dimensions, whereas __params has the last one fitted</p>
+</div>
 </div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1-0" id="gadget3-11-0">gadget3 1.1-0:<small>2026-11-17</small><a class="anchor" aria-label="anchor" href="#gadget3-11-0"></a></h2>

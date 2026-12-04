@@ -142,7 +142,13 @@
 
   <dt id="arg-function-f">function_f<a class="anchor" aria-label="anchor" href="#arg-function-f"></a></dt>
 <dd><p>A <a href="https://rdrr.io/r/stats/formula.html" class="external-link">formula</a> to compare <var>obs_df</var> to predicted values generated via <var>transform_f</var> and generate nll,
-    defined by one of the <var>g3l_sparsesample_</var>* functions.</p></dd>
+    defined by one of the <var>g3l_sparsesample_</var>* functions.</p>
+<p>The likelihood component, its reports and weight parameter are named after the function that made
+    <var>function_f</var>, e.g. <code>asparse_linreg_<var>nll_name</var></code>.
+    To name your own <var>function_f</var>, set the <code>function_f_name</code> attribute (without underscores), e.g.
+    <code>attr(out, "function_f_name") &lt;- "mylinreg"</code>.
+    Without it, it's named after the function called as <var>function_f</var> (without underscores),
+    else <code>custom</code>.</p></dd>
 
   <dt id="arg-predstocks">predstocks<a class="anchor" aria-label="anchor" href="#arg-predstocks"></a></dt>
 <dd><p>A list of <code><a href="stock.html">g3_stock</a></code> predator or fleet objects.

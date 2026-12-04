@@ -170,7 +170,7 @@
 
   <dt id="arg-obs-data">obs_data<a class="anchor" aria-label="anchor" href="#arg-obs-data"></a></dt>
 <dd><p>Data.frame of observation data, for example the results of
-    mfdb_sample_count.</p>
+    <a href="https://rdrr.io/pkg/mfdb/man/mfdb_queries.html" class="external-link">mfdb_sample_count</a>.</p>
 <p>Should at least have a year column, and a length or weight column.
     For more information, see "obs_data and data aggregation" below.</p></dd>
 
@@ -186,7 +186,13 @@
 <dd><p>A <a href="https://rdrr.io/r/stats/formula.html" class="external-link">formula</a> to compare <var>obsstock__x</var> to <var>modelstock__x</var> and generate nll,
     defined by one of the <var>g3l_distribution_</var>* functions.</p>
 <p>This will be adapted to compare either number (<var>modelstock__num</var>) or weight (<var>modelstock__wgt</var>)
-    depending on what columns <var>obs_data</var> has.</p></dd>
+    depending on what columns <var>obs_data</var> has.</p>
+<p>The likelihood component, its reports and weight parameter are named after the function that made
+    <var>function_f</var>, e.g. <code>cdist_sumofsquares_<var>nll_name</var></code>.
+    To name your own <var>function_f</var>, set the <code>function_f_name</code> attribute, e.g.
+    <code>attr(out, "function_f_name") &lt;- "mysumofsquares"</code>.
+    Without it, it's named after the function called as <var>function_f</var> (without underscores),
+    else <code>custom</code>.</p></dd>
 
   <dt id="arg-transform-fs">transform_fs<a class="anchor" aria-label="anchor" href="#arg-transform-fs"></a></dt>
 <dd><p>A list of dimension names to either formula objects or list of stock names to formula objects
@@ -196,7 +202,7 @@
 <dd><p>Where there are missing values in the incoming data, value to replace them with.</p></dd>
 
   <dt id="arg-area-group">area_group<a class="anchor" aria-label="anchor" href="#arg-area-group"></a></dt>
-<dd><p>mfdb_group or list mapping area names used in
+<dd><p><a href="https://rdrr.io/pkg/mfdb/man/mfdb_aggregate_group.html" class="external-link">mfdb_group</a> or list mapping area names used in
     <var>obs_data</var> to integer model areas, see "obs_data and data aggregation"
     below.</p></dd>
 
@@ -236,7 +242,7 @@
 <p>The <var>obs_data</var> data.frame, as well as providing the observation data to
     compare the model data against, controls the grouping of model data to
     compare to the observation data, by inspecting the MFDB column attributes
-    produced by e.g. mfdb_sample_count.</p>
+    produced by e.g. <a href="https://rdrr.io/pkg/mfdb/man/mfdb_queries.html" class="external-link">mfdb_sample_count</a>.</p>
 <p>Metadata columns describe the observation datapoint in that row. The
     columns should be from this list:</p><dl><dt>year</dt>
 <dd><p>Required.

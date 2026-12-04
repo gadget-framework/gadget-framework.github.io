@@ -91,6 +91,7 @@
 <ul><li>g3l_distribution_surveyindices_*(): Survey indices were ignored when retro_years &gt; 0, now fitted to the time points the model reaches <a href="https://github.com/gadget-framework/gadget3/issues/55" class="external-link">#55</a></li>
 <li>g3l_distribution_surveyindices_*(): With report = FALSE, survey indices were only fitted to the final time point</li>
 <li>g3l_catchdistribution() / g3l_abundancedistribution() / g3l_sparsesample(): With retro_years &amp; project_years, time points the model reached by projecting (e.g. into the years removed by retro_years) were compared to the observations. They are still reported, but no longer part of the nll</li>
+<li>Fix .pow() compilation under Eigen 5 (RcppEigen &gt;= 0.5) - <a href="https://github.com/gadget-framework/gadget3/issues/284" class="external-link">#284</a></li>
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-1-1-0-999">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-0-999"></a></h3>

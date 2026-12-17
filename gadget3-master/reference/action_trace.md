@@ -136,20 +136,20 @@ nll <- model_fn(params.in) ; r <- attributes(nll) ; nll <- as.vector(nll)
 # Show timings of each step of model
 r$trace_timings
 #>                                                                     total min
-#> -01:-                                                               0.002   0
+#> -01:-                                                               0.000   0
 #> -01:g3a_initialconditions:st                  :cf01db7cbcae6d233393 0.000   0
 #> 001                                                                 0.000   0
 #> 005:st                  :c253dae816f524c9ff63                       0.004   0
 #>                                                                       max
-#> -01:-                                                               0.001
+#> -01:-                                                               0.000
 #> -01:g3a_initialconditions:st                  :cf01db7cbcae6d233393 0.000
 #> 001                                                                 0.000
 #> 005:st                  :c253dae816f524c9ff63                       0.001
 #>                                                                             mean
-#> -01:-                                                               8.333333e-05
-#> -01:g3a_initialconditions:st                  :cf01db7cbcae6d233393 0.000000e+00
-#> 001                                                                 0.000000e+00
-#> 005:st                  :c253dae816f524c9ff63                       1.666667e-04
+#> -01:-                                                               0.0000000000
+#> -01:g3a_initialconditions:st                  :cf01db7cbcae6d233393 0.0000000000
+#> 001                                                                 0.0000000000
+#> 005:st                  :c253dae816f524c9ff63                       0.0001666667
 
 # Find more informative names with g3_to_desc
 as.list(g3_to_desc(actions))

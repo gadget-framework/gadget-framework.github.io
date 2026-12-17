@@ -244,8 +244,8 @@ g3_to_r(list(
     ##         }
     ##     }
     ## }
-    ## <bytecode: 0x608775a965e0>
-    ## <environment: 0x60876f6cd0e8>
+    ## <bytecode: 0x631a7eb53600>
+    ## <environment: 0x631a7878a0e8>
 
 The attached step gets inserted at the beginning of the model, and a new
 random number is chosen for `parrot` at each model timestep.

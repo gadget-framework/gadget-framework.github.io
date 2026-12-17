@@ -189,13 +189,13 @@ stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10)
 prey_stock <- g3_stock('herring', 1:3) %>% g3s_age(1,3)
 g3_step(~debug_trace("Zero ", stock, "-", prey_stock, " biomass-consuming counter"))
 #> ~debug_trace("Zero halibut-herring biomass-consuming counter")
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_assert
 stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10)
 g3_step(~stock_assert(stock_with(stock, all(is.finite(stock__num))), stock, "__num became NaN/Inf"))
 #> ~assert_msg(~all(is.finite(halibut__num)), "halibut__num became NaN/Inf")
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_reshape
 s <- g3_stock('s', seq(3, 21, 3))
@@ -212,48 +212,48 @@ g3_step(~stock_iterate(stock, { x <- x + stock_ss(stock__num) }))
 #>     for (age in seq(halibut__minage, halibut__maxage, by = 1)) g3_with(`:=`(halibut__age_idx, 
 #>         g3_idx(age - halibut__minage + 1L)), x <- x + halibut__num[, 
 #>         halibut__age_idx, halibut__area_idx]))
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 g3_step(~stock_ss(stock__num, area = 5))
 #> ~stock__num[, stock__age_idx, 5]
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 # Lengthgroups for age_idx + 1
 g3_step(~stock_ss(stock__num, age = default + 1))
 #> ~stock__num[, stock__age_idx + 1, stock__area_idx]
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 # Vector for the entirety of the "next" area
 g3_step(~stock_ss(stock__num, area = default + 1, vec = area))
 #> ~stock__num[, , stock__area_idx + 1]
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 g3_step(~stock_ss(stock__num, area = , age = j))
 #> ~stock__num[, j, ]
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_ssinv
 stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10) %>% g3s_livesonareas(1)
 g3_step(~g3_step(~stock_ssinv(stock, 'age')))
 #> ~g3_step(~stock[, stock__age_idx, ])
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 g3_step(~g3_step(~stock_ssinv(stock, 'area')))
 #> ~g3_step(~stock[, , stock__area_idx])
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_switch
 stock <- g3_stock('halibut', 1:10) ; fleet_stock <- g3_fleet('igfs')
 g3_step(~stock_switch(stock, halibut = 2, herring = 3, -1))
 #> ~2
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 g3_step(~stock_switch(fleet_stock, halibut = 2, herring = 3, -1))
 #> ~(-1)
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 g3_step(~stock_switch(stock, halibut = stock__midlen, -1))
 #> ~halibut__midlen
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_with
 stock <- g3_stock('halibut', 1:10)
 g3_step(~stock_with(stock, sum(stock__num)))
 #> ~sum(halibut__num)
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_iterate
 stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10)
@@ -261,7 +261,7 @@ g3_step(~stock_iterate(stock, x <- x + stock_ss(stock__num)))
 #> ~for (age in seq(halibut__minage, halibut__maxage, by = 1)) g3_with(`:=`(halibut__age_idx, 
 #>     g3_idx(age - halibut__minage + 1L)), x <- x + halibut__num[, 
 #>     halibut__age_idx])
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_intersect
 stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10)
@@ -274,7 +274,7 @@ g3_step(~stock_iterate(stock, stock_intersect(prey_stock, {
 #>     g3_idx(age - halibut__minage + 1L)), g3_with(`:=`(herring__age_idx, 
 #>     g3_idx(age - herring__minage + 1L)), x <- x + halibut__num[, 
 #>     halibut__age_idx] + herring__num[, herring__age_idx]))
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 
 ### stock_interact
 stock <- g3_stock('halibut', 1:10) %>% g3s_age(1,10)
@@ -287,5 +287,5 @@ g3_step(~stock_iterate(stock, stock_interact(prey_stock, {
 #>     herring__maxage, by = 1)) g3_with(`:=`(herring__age_idx, 
 #>     g3_idx(prey_age - herring__minage + 1L)), x <- x + halibut__num[, 
 #>     halibut__age_idx] + herring__num[, herring__age_idx]))
-#> <environment: 0x5c0661e04530>
+#> <environment: 0x56422e430970>
 ```

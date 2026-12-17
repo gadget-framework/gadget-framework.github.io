@@ -38,7 +38,7 @@ str(f)
 ```
 
     ## Class 'formula'  language ~cows + pigs
-    ##   ..- attr(*, ".Environment")=<environment: 0x585f504bc238>
+    ##   ..- attr(*, ".Environment")=<environment: 0x5c0be4ab5238>
 
 We can look into this environment, and see the values that got set for
 cows & pigs:
@@ -107,8 +107,8 @@ g3_to_r(list(f))
     ##         cows + pigs
     ##     }
     ## }
-    ## <bytecode: 0x585f574f1138>
-    ## <environment: 0x585f56102d00>
+    ## <bytecode: 0x5c0bebaea148>
+    ## <environment: 0x5c0bea6fbd10>
 
 …or a TMB template:
 
@@ -188,14 +188,14 @@ g3a_time(1990, 1999)
     ##     cur_step_size <- step_lengths[[cur_step]]/12
     ##     cur_step_final <- cur_step == step_count
     ## }
-    ## <environment: 0x585f53052140>
+    ## <environment: 0x5c0be764b140>
     ## 
     ## $`001`
     ## ~{
     ##     if (cur_time > total_steps) 
     ##         return(nll)
     ## }
-    ## <environment: 0x585f579ce9d0>
+    ## <environment: 0x5c0bebfc79e0>
 
 Like in the example above, the definitions are part of the formula’s
 environment, and if we compile it we see our years ending up in the
@@ -274,8 +274,8 @@ g3_to_r(g3a_time(1990, 1999))
     ##         }
     ##     }
     ## }
-    ## <bytecode: 0x585f57c909e8>
-    ## <environment: 0x585f54977688>
+    ## <bytecode: 0x5c0bec289a30>
+    ## <environment: 0x5c0be8f706c0>
 
 In this case our years have been hard-coded, but their definitions could
 themselves be formula and the end result will be added to the model. For
@@ -354,8 +354,8 @@ g3_to_r(g3a_time(1990, ~start_year + 4 ))
     ##         }
     ##     }
     ## }
-    ## <bytecode: 0x585f57a3ee08>
-    ## <environment: 0x585f522e0a58>
+    ## <bytecode: 0x5c0bec037d00>
+    ## <environment: 0x5c0be68d9b70>
 
 ## Stocks
 
@@ -628,8 +628,8 @@ fn
     ##         }
     ##     }
     ## }
-    ## <bytecode: 0x585f55587110>
-    ## <environment: 0x585f55910728>
+    ## <bytecode: 0x5c0be9b7fcf8>
+    ## <environment: 0x5c0be9f09118>
 
 …you can see our provided formula have been used to calculate
 `ling_imm__growth_l` and `ling_imm__growth_w`, and `age` and `area` are
@@ -823,8 +823,8 @@ fn
     ##         }
     ##     }
     ## }
-    ## <bytecode: 0x585f57de9548>
-    ## <environment: 0x585f57d7a990>
+    ## <bytecode: 0x5c0bec3e1f00>
+    ## <environment: 0x5c0bec377370>
 
 Note that `custom_delta_l` is recalculated every loop, since it uses
 `area`, whereas `custom_delta_w` is calculated once for the step.

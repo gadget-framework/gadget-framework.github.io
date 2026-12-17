@@ -27,6 +27,8 @@
   [\#283](https://github.com/gadget-framework/gadget3/issues/283)
 - Stop zeroing mean weight for empty stocks -
   [\#286](https://github.com/gadget-framework/gadget3/issues/286)
+- Zero \_\_renewalnum in time steps without renewal -
+  [\#289](https://github.com/gadget-framework/gadget3/issues/289)
 
 ### Breaking changes
 

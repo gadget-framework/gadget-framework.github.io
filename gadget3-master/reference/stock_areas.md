@@ -100,7 +100,7 @@ g3a_migrate(stock, g3_parameterized("migrate_spring"),
 #>     debug_trace("Clear name migration matrix")
 #>     name__migratematrix[] <- NaN
 #> }
-#> <environment: 0x5c066b701de0>
+#> <environment: 0x564231a70530>
 #> 
 #> $`002:name                :002:f43e386b07dca64199ee`
 #> ~{
@@ -147,7 +147,7 @@ g3a_migrate(stock, g3_parameterized("migrate_spring"),
 #>     name__num <- name__postmigratenum
 #>     name__wgt <- name__postmigratewgt
 #> }
-#> <environment: 0x5c06651015a8>
+#> <environment: 0x5642320cbed8>
 #> 
 
 # Use stock_instance to see what the array would look like
